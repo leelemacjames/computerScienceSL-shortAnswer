@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB Computer Science SL - Short Answer Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+            padding: 40px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 2.2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-style: italic;
+        }
+
+        .intro {
+            background: #ecf0f1;
+            padding: 20px;
+            border-left: 4px solid #2c3e50;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .command-word {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            margin-right: 8px;
+        }
+
+        .marks {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 0.85em;
+            float: right;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.2);
+            border-color: #2c3e50;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #2c3e50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .question-text {
+            font-size: 1.15em;
+            color: #333;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .context-box {
+            background: #f8f9fa;
+            border-left: 3px solid #3498db;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-size: 0.95em;
+        }
+
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            border-radius: 5px;
+            overflow-x: auto;
+            line-height: 1.4;
+        }
+
+        .code-block .comment {
+            color: #95a5a6;
+        }
+
+        .code-block .keyword {
+            color: #3498db;
+        }
+
+        .code-block .string {
+            color: #2ecc71;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 1em;
+            resize: vertical;
+            transition: border-color 0.3s;
+            margin-bottom: 15px;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .char-count {
+            text-align: right;
+            color: #7f8c8d;
+            font-size: 0.85em;
+            margin-bottom: 10px;
+        }
+
+        .guidance {
+            background: #fff9e6;
+            border-left: 3px solid #f39c12;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .guidance strong {
+            color: #d68910;
+        }
+
+        .show-answer-btn {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            margin-right: 10px;
+        }
+
+        .show-answer-btn:hover {
+            background: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .save-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .model-answer {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: #e8f5e9;
+            border-left: 4px solid #27ae60;
+            border-radius: 8px;
+        }
+
+        .model-answer.show {
+            display: block;
+        }
+
+        .model-answer-header {
+            font-weight: bold;
+            color: #1e7e34;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .key-points {
+            background: #fff3cd;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border-left: 3px solid #ffc107;
+        }
+
+        .key-points strong {
+            color: #856404;
+        }
+
+        .save-indicator {
+            display: none;
+            color: #27ae60;
+            font-size: 0.9em;
+            margin-left: 10px;
+        }
+
+        .save-indicator.show {
+            display: inline;
+        }
+
+        .action-buttons {
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9em;
+        }
+
+        .export-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .export-btn {
+            background: #e67e22;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .export-btn:hover {
+            background: #d35400;
+            transform: translateY(-2px);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #f0f0f0;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>IB Computer Science SL - Short Answer Practice</h1>
+        <p class="subtitle">Extended Response Questions Requiring Explanation & Analysis</p>
+
+        <div class="intro">
+            <strong>Instructions:</strong> Answer each question in 1-3 sentences. Pay attention to command words 
+            (explain, compare, state, outline). Your answers are automatically saved in your browser. 
+            Click "Show Model Answer" to see example responses and marking guidance.
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question-card">
+            <span class="question-number">Question 1</span>
+            <span class="marks">[2 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                Explain why cache memory is faster than RAM.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Explain" requires a reason/mechanism. Mention both physical location 
+                and size/complexity. Expected length: 2-3 sentences.
+            </div>
+            <textarea id="answer-1" placeholder="Type your answer here..." oninput="autoSave(1)"></textarea>
+            <div class="char-count" id="count-1">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(1)">Show Model Answer</button>
+                <span class="save-indicator" id="save-1">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-1">
+                <div class="model-answer-header">Model Answer:</div>
+                Cache memory is faster than RAM because it is located physically closer to the CPU (often on 
+                the CPU chip itself), which reduces signal travel time. Additionally, cache is smaller and 
+                uses faster but more expensive SRAM technology, whereas RAM uses slower DRAM.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Proximity to CPU / location (1 mark)</li>
+                        <li>Different technology (SRAM vs DRAM) OR smaller size allowing faster access (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-card">
+            <span class="question-number">Question 2</span>
+            <span class="marks">[3 marks]</span>
+            <div class="question-text">
+                <span class="command-word">COMPARE</span>
+                Compare RAM and ROM in terms of volatility, typical use, and modifiability.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Compare" means show similarities AND differences. Address all three 
+                aspects mentioned. Use comparison language (whereas, while, however).
+            </div>
+            <textarea id="answer-2" placeholder="Type your answer here..." oninput="autoSave(2)"></textarea>
+            <div class="char-count" id="count-2">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(2)">Show Model Answer</button>
+                <span class="save-indicator" id="save-2">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-2">
+                <div class="model-answer-header">Model Answer:</div>
+                RAM is volatile (loses data when powered off) whereas ROM is non-volatile (retains data). 
+                RAM is used for temporary storage of running programs and data, while ROM typically stores 
+                firmware and boot instructions. RAM can be easily written to and modified during operation, 
+                whereas ROM is read-only or difficult to modify.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Volatility difference (1 mark)</li>
+                        <li>Typical use difference (1 mark)</li>
+                        <li>Modifiability difference (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-card">
+            <span class="question-number">Question 3</span>
+            <span class="marks">[2 marks]</span>
+            <div class="question-text">
+                <span class="command-word">OUTLINE</span>
+                Outline the steps in the fetch-decode-execute cycle.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Outline" means give a brief account of main features. 
+                List the steps in order with one sentence describing each.
+            </div>
+            <textarea id="answer-3" placeholder="Type your answer here..." oninput="autoSave(3)"></textarea>
+            <div class="char-count" id="count-3">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(3)">Show Model Answer</button>
+                <span class="save-indicator" id="save-3">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-3">
+                <div class="model-answer-header">Model Answer:</div>
+                The cycle consists of three steps: (1) Fetch - the CPU retrieves the next instruction from 
+                memory using the address in the program counter, (2) Decode - the control unit interprets 
+                the instruction to determine what operation to perform, and (3) Execute - the instruction 
+                is carried out, either by the ALU or other components.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Correct sequence and brief description of fetch (1 mark)</li>
+                        <li>Brief description of decode and execute (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-card">
+            <span class="question-number">Question 4</span>
+            <span class="marks">[3 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                A school database stores student records. Explain why using a primary key is essential.
+            </div>
+            <div class="context-box">
+                <strong>Context:</strong> The database contains tables for Students, Courses, and Enrollments.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Consider what happens without a primary key. Think about uniqueness, 
+                relationships, and data integrity.
+            </div>
+            <textarea id="answer-4" placeholder="Type your answer here..." oninput="autoSave(4)"></textarea>
+            <div class="char-count" id="count-4">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(4)">Show Model Answer</button>
+                <span class="save-indicator" id="save-4">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-4">
+                <div class="model-answer-header">Model Answer:</div>
+                A primary key ensures each student record can be uniquely identified, preventing duplicate 
+                or confused entries. It enables proper relationships with other tables (like Enrollments) 
+                through foreign keys, maintaining referential integrity. Without a primary key, the database 
+                cannot guarantee which specific student a record refers to.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Unique identification of records (1 mark)</li>
+                        <li>Enables relationships / foreign keys (1 mark)</li>
+                        <li>Maintains data integrity / prevents confusion (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-card">
+            <span class="question-number">Question 5</span>
+            <span class="marks">[2 marks]</span>
+            <div class="question-text">
+                <span class="command-word">STATE</span>
+                State two differences between SaaS and PaaS cloud service models.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "State" means express briefly. Two clear differences, 
+                one sentence each.
+            </div>
+            <textarea id="answer-5" placeholder="Type your answer here..." oninput="autoSave(5)"></textarea>
+            <div class="char-count" id="count-5">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(5)">Show Model Answer</button>
+                <span class="save-indicator" id="save-5">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-5">
+                <div class="model-answer-header">Model Answer:</div>
+                SaaS provides complete software applications ready to use (e.g., Gmail), whereas PaaS 
+                provides a platform for developers to build and deploy their own applications. SaaS users 
+                are end-users consuming the software, while PaaS users are developers creating software.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>One valid difference (1 mark)</li>
+                        <li>Second valid difference (1 mark)</li>
+                        <li>Examples: what's provided, target user, level of control, customization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-card">
+            <span class="question-number">Question 6</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                The table below shows part of a database. Explain why this table violates First Normal Form (1NF) 
+                and describe how to fix it.
+            </div>
+            <table>
+                <tr>
+                    <th>StudentID</th>
+                    <th>Name</th>
+                    <th>Subjects</th>
+                </tr>
+                <tr>
+                    <td>001</td>
+                    <td>Alice</td>
+                    <td>Math, Physics, CS</td>
+                </tr>
+                <tr>
+                    <td>002</td>
+                    <td>Bob</td>
+                    <td>Biology, Chemistry</td>
+                </tr>
+            </table>
+            <div class="guidance">
+                <strong>Guidance:</strong> Identify the violation, explain why it's problematic, 
+                then describe the solution.
+            </div>
+            <textarea id="answer-6" placeholder="Type your answer here..." oninput="autoSave(6)"></textarea>
+            <div class="char-count" id="count-6">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(6)">Show Model Answer</button>
+                <span class="save-indicator" id="save-6">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-6">
+                <div class="model-answer-header">Model Answer:</div>
+                This table violates 1NF because the "Subjects" field contains multiple values (a list) 
+                rather than atomic (single) values. This makes it difficult to query individual subjects 
+                or update them independently. To fix this, create separate records for each student-subject 
+                combination, or better yet, create a separate Subjects table and an Enrollments junction 
+                table linking StudentID and SubjectID.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Identifies non-atomic values / multiple values in single field (1 mark)</li>
+                        <li>Explains why this is problematic (querying/updating issues) (1 mark)</li>
+                        <li>Describes solution: separate records or separate table (1 mark)</li>
+                        <li>Shows understanding of proper database structure (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-card">
+            <span class="question-number">Question 7</span>
+            <span class="marks">[3 marks]</span>
+            <div class="question-text">
+                <span class="command-word">DISTINGUISH</span>
+                Distinguish between a compiler and an interpreter.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Distinguish" means identify differences. Focus on how they work, 
+                when translation happens, and execution speed.
+            </div>
+            <textarea id="answer-7" placeholder="Type your answer here..." oninput="autoSave(7)"></textarea>
+            <div class="char-count" id="count-7">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(7)">Show Model Answer</button>
+                <span class="save-indicator" id="save-7">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-7">
+                <div class="model-answer-header">Model Answer:</div>
+                A compiler translates the entire source code into machine code before execution, creating 
+                an executable file, whereas an interpreter translates and executes code line-by-line at 
+                runtime. Compiled programs run faster once compiled, but interpreters provide more 
+                flexibility for testing and debugging. Compilers detect all syntax errors before execution, 
+                while interpreters stop at the first error encountered during execution.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Translation timing difference (all at once vs line-by-line) (1 mark)</li>
+                        <li>Execution speed difference (1 mark)</li>
+                        <li>Error detection or flexibility difference (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-card">
+            <span class="question-number">Question 8</span>
+            <span class="marks">[2 marks]</span>
+            <div class="question-text">
+                <span class="command-word">SHOW</span>
+                Show your working to convert the binary number 10011101 to decimal.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Show" means present work step-by-step. Write out the positional 
+                values and calculation clearly.
+            </div>
+            <textarea id="answer-8" placeholder="Type your answer here..." oninput="autoSave(8)"></textarea>
+            <div class="char-count" id="count-8">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(8)">Show Model Answer</button>
+                <span class="save-indicator" id="save-8">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-8">
+                <div class="model-answer-header">Model Answer:</div>
+                Position values from right to left: 2⁰=1, 2¹=2, 2²=4, 2³=8, 2⁴=16, 2⁵=32, 2⁶=64, 2⁷=128<br>
+                Binary: 1 0 0 1 1 1 0 1<br>
+                Calculation: (1×128) + (0×64) + (0×32) + (1×16) + (1×8) + (1×4) + (0×2) + (1×1)<br>
+                = 128 + 16 + 8 + 4 + 1 = 157
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Correct method shown with positional values (1 mark)</li>
+                        <li>Correct answer: 157 (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-card">
+            <span class="question-number">Question 9</span>
+            <span class="marks">[3 marks]</span>
+            <div class="question-text">
+                <span class="command-word">EXPLAIN</span>
+                A company uses virtual memory. Explain how virtual memory works and why it might slow down 
+                system performance.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Describe the mechanism first, then explain the performance impact.
+            </div>
+            <textarea id="answer-9" placeholder="Type your answer here..." oninput="autoSave(9)"></textarea>
+            <div class="char-count" id="count-9">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(9)">Show Model Answer</button>
+                <span class="save-indicator" id="save-9">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-9">
+                <div class="model-answer-header">Model Answer:</div>
+                Virtual memory uses part of the hard disk or SSD as an extension of RAM when physical 
+                RAM is full, swapping inactive data to disk and loading it back when needed. This allows 
+                running more programs than physical RAM would permit. However, it slows performance because 
+                accessing the hard disk is much slower than accessing RAM, causing delays when swapping 
+                (called "thrashing" if excessive).
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Uses disk storage to extend RAM (1 mark)</li>
+                        <li>Swapping mechanism described (1 mark)</li>
+                        <li>Performance impact: disk slower than RAM (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-card">
+            <span class="question-number">Question 10</span>
+            <span class="marks">[4 marks]</span>
+            <div class="question-text">
+                <span class="command-word">ANALYSE</span>
+                Consider the following SQL query:
+            </div>
+            <div class="code-block">
+<span class="keyword">SELECT</span> Students.Name, Courses.CourseName<br>
+<span class="keyword">FROM</span> Students<br>
+<span class="keyword">JOIN</span> Enrollments <span class="keyword">ON</span> Students.StudentID = Enrollments.StudentID<br>
+<span class="keyword">JOIN</span> Courses <span class="keyword">ON</span> Enrollments.CourseID = Courses.CourseID<br>
+<span class="keyword">WHERE</span> Courses.Department = <span class="string">'Computer Science'</span>;
+            </div>
+            <div class="question-text">
+                Analyse what this query does and explain the purpose of each JOIN operation.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Analyse" means examine in detail. Describe the overall purpose 
+                and explain each part.
+            </div>
+            <textarea id="answer-10" placeholder="Type your answer here..." oninput="autoSave(10)"></textarea>
+            <div class="char-count" id="count-10">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(10)">Show Model Answer</button>
+                <span class="save-indicator" id="save-10">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-10">
+                <div class="model-answer-header">Model Answer:</div>
+                This query retrieves the names of students enrolled in Computer Science courses. The first 
+                JOIN connects Students to Enrollments using StudentID, establishing which students are 
+                enrolled in which courses. The second JOIN connects Enrollments to Courses using CourseID, 
+                bringing in course details. The WHERE clause filters results to only Computer Science 
+                department courses. Together, these JOINs bridge the many-to-many relationship between 
+                Students and Courses through the Enrollments junction table.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Overall purpose: finding CS students (1 mark)</li>
+                        <li>First JOIN purpose: linking students to enrollments (1 mark)</li>
+                        <li>Second JOIN purpose: linking enrollments to courses (1 mark)</li>
+                        <li>Understanding of junction table / many-to-many relationship (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question-card">
+            <span class="question-number">Question 11</span>
+            <span class="marks">[3 marks]</span>
+            <div class="question-text">
+                <span class="command-word">COMPARE</span>
+                Compare the roles of the ALU and the Control Unit in the CPU.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> Describe what each does and highlight the key difference in their roles.
+            </div>
+            <textarea id="answer-11" placeholder="Type your answer here..." oninput="autoSave(11)"></textarea>
+            <div class="char-count" id="count-11">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(11)">Show Model Answer</button>
+                <span class="save-indicator" id="save-11">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-11">
+                <div class="model-answer-header">Model Answer:</div>
+                The ALU (Arithmetic Logic Unit) performs actual computations - arithmetic operations like 
+                addition and subtraction, and logical operations like AND, OR, and comparisons. The Control 
+                Unit directs and coordinates all CPU operations by decoding instructions and sending control 
+                signals to other components. While both are essential CPU components, the ALU executes 
+                operations whereas the CU manages the flow and timing of operations.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>ALU role: performs calculations/operations (1 mark)</li>
+                        <li>CU role: coordinates/directs operations (1 mark)</li>
+                        <li>Clear distinction: execution vs. management (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question-card">
+            <span class="question-number">Question 12</span>
+            <span class="marks">[2 marks]</span>
+            <div class="question-text">
+                <span class="command-word">JUSTIFY</span>
+                A database designer chooses to normalize a database to Third Normal Form (3NF) rather than 
+                keeping all data in one large table. Justify this decision.
+            </div>
+            <div class="guidance">
+                <strong>Guidance:</strong> "Justify" means give valid reasons for a decision. Focus on benefits.
+            </div>
+            <textarea id="answer-12" placeholder="Type your answer here..." oninput="autoSave(12)"></textarea>
+            <div class="char-count" id="count-12">0 characters</div>
+            <div class="action-buttons">
+                <button class="show-answer-btn" onclick="toggleAnswer(12)">Show Model Answer</button>
+                <span class="save-indicator" id="save-12">✓ Saved</span>
+            </div>
+            <div class="model-answer" id="model-12">
+                <div class="model-answer-header">Model Answer:</div>
+                Normalization to 3NF reduces data redundancy, saving storage space and preventing update 
+                anomalies where changing data in one place leaves inconsistencies elsewhere. It improves 
+                data integrity by ensuring each piece of information is stored in only one place, making 
+                updates more reliable and maintenance easier.
+                <div class="key-points">
+                    <strong>Key points for full marks:</strong>
+                    <ul>
+                        <li>Reduces redundancy / saves space (1 mark)</li>
+                        <li>Prevents anomalies / improves integrity (1 mark)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="export-section">
+            <h3>Save Your Work</h3>
+            <p>Your answers are automatically saved in your browser. Use the buttons below to export:</p>
+            <button class="export-btn" onclick="exportToText()">📄 Export as Text</button>
+            <button class="export-btn" onclick="printAnswers()">🖨️ Print Answers</button>
+            <button class="export-btn" onclick="clearAllAnswers()">🗑️ Clear All Answers</button>
+        </div>
+
+        <div class="footer">
+            IB Computer Science Standard Level | Paper 2 Style Short Answer Practice
+        </div>
+    </div>
+
+    <script>
+        // Load saved answers on page load
+        window.onload = function() {
+            for (let i = 1; i <= 12; i++) {
+                const saved = localStorage.getItem(`cs-answer-${i}`);
+                if (saved) {
+                    document.getElementById(`answer-${i}`).value = saved;
+                    updateCharCount(i);
+                }
+            }
+        };
+
+        // Auto-save functionality
+        function autoSave(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            localStorage.setItem(`cs-answer-${questionNum}`, answer);
+            
+            // Update character count
+            updateCharCount(questionNum);
+            
+            // Show save indicator
+            const indicator = document.getElementById(`save-${questionNum}`);
+            indicator.classList.add('show');
+            setTimeout(() => {
+                indicator.classList.remove('show');
+            }, 2000);
+        }
+
+        function updateCharCount(questionNum) {
+            const answer = document.getElementById(`answer-${questionNum}`).value;
+            const count = answer.length;
+            document.getElementById(`count-${questionNum}`).textContent = 
+                `${count} character${count !== 1 ? 's' : ''}`;
+        }
+
+        function toggleAnswer(questionNum) {
+            const modelAnswer = document.getElementById(`model-${questionNum}`);
+            modelAnswer.classList.toggle('show');
+            
+            const btn = event.target;
+            if (modelAnswer.classList.contains('show')) {
+                btn.textContent = 'Hide Model Answer';
+            } else {
+                btn.textContent = 'Show Model Answer';
+            }
+        }
+
+        function exportToText() {
+            let text = 'IB Computer Science SL - Short Answer Practice\n';
+            text += '================================================\n\n';
+            
+            for (let i = 1; i <= 12; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    text += `Question ${i}:\n`;
+                    text += `${answer}\n\n`;
+                }
+            }
+            
+            // Create download
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'ib-cs-short-answers.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function printAnswers() {
+            let printWindow = window.open('', '', 'width=800,height=600');
+            let content = '<html><head><title>IB CS Answers</title>';
+            content += '<style>body { font-family: Arial, sans-serif; padding: 20px; }';
+            content += 'h1 { color: #2c3e50; } .question { margin-bottom: 30px; }';
+            content += '.q-num { font-weight: bold; color: #3498db; }</style></head><body>';
+            content += '<h1>IB Computer Science SL - Short Answer Practice</h1>';
+            
+            for (let i = 1; i <= 12; i++) {
+                const answer = document.getElementById(`answer-${i}`).value;
+                if (answer.trim()) {
+                    content += `<div class="question">`;
+                    content += `<p class="q-num">Question ${i}:</p>`;
+                    content += `<p>${answer.replace(/\n/g, '<br>')}</p>`;
+                    content += `</div>`;
+                }
+            }
+            
+            content += '</body></html>';
+            printWindow.document.write(content);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function clearAllAnswers() {
+            if (confirm('Are you sure you want to clear all your answers? This cannot be undone.')) {
+                for (let i = 1; i <= 12; i++) {
+                    document.getElementById(`answer-${i}`).value = '';
+                    localStorage.removeItem(`cs-answer-${i}`);
+                    updateCharCount(i);
+                }
+                alert('All answers cleared!');
+            }
+        }
+    </script>
+</body>
+</html>
+
